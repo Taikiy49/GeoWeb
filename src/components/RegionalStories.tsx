@@ -6,7 +6,7 @@ import imageSizes from "../data/image-sizes.json";
 import "./RegionalStories.css";
 
 const photoDimensions: Record<string, number[]> = imageSizes;
-type PhotoSource = { subject: string; year: string; url: string; license: "BY 2.0" | "BY 3.0" | "BY-SA 2.0" | "BY-SA 3.0" };
+type PhotoSource = { subject: string; year: string; url: string; license: "BY 2.0" | "BY 3.0" | "BY-SA 2.0" };
 type Milestone = { year: string; title: string; image?: string; credit?: string; photoSource?: PhotoSource; to?: string; pending?: string; verified?: boolean; description?: string };
 
 // These are Wix concept years, not verified engagement or completion dates.
@@ -36,9 +36,9 @@ const waikikiConcept: Milestone[] = [
     subject: "Queen Kapiʻolani Hotel exterior", year: "2022",
     url: "https://www.flickr.com/photos/warrenlemay/52268701450", license: "BY-SA 2.0",
   } },
-  { year: "2022", title: "Royal Hawaiian Center", image: "waikiki-royal-hawaiian-center", credit: "Peaceray", photoSource: {
-    subject: "Royal Hawaiian Center courtyard", year: "2022",
-    url: "https://commons.wikimedia.org/wiki/File:Royal_Hawaiian_Center.jpg", license: "BY-SA 3.0",
+  { year: "2022", title: "Royal Hawaiian Center", image: "waikiki-royal-hawaiian-center", credit: "Warren LeMay", photoSource: {
+    subject: "Royal Hawaiian Center on Kalākaua Avenue", year: "2022",
+    url: "https://www.flickr.com/photos/warrenlemay/52269509072", license: "BY-SA 2.0",
   } },
 ];
 
@@ -101,7 +101,7 @@ export function RegionalStories({ compact = false }: { compact?: boolean }) {
               <figcaption>{photoSource ? <>
                 {photoSource.subject} ({photoSource.year}) · Photo: <a href={photoSource.url}>{selected.credit}</a>
                 {" · "}<a href={`https://creativecommons.org/licenses/${photoSource.license.toLowerCase().replace(" ", "/")}/`}>CC {photoSource.license}</a>
-                {" · Resized"}
+                {" · Formatted for web"}
               </> : <>Photo: {selected.credit}</>}</figcaption>
             </figure>}
             <div className="regional-scene-title"><h3>{region}</h3><p>{waikiki ? "2014–2022" : "1959–2025"}<span>Proposed chronology</span></p></div>
