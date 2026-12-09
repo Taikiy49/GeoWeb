@@ -7,3 +7,5 @@ Published information follows the supplied start/end dates: Geolabs CFO since De
 The supplied profile associates University of Hawaii at Manoa with Payton but gives no degree or graduation date. Only the institution is listed. No CPA, engineering registration, degree, honors or additional biography was inferred. The absent professional-registration row is omitted for this profile; the other leadership profiles retain their existing credentials.
 
 Unrelated LinkedIn notifications, mutual connections, sponsored messages and connection/follower counts were not used.
+
+The owner subsequently requested removing the Professional background section. Previous-employer and internship details are now omitted from the public profile; professional experience, university and email remain.
