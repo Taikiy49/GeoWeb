@@ -429,6 +429,8 @@ main:focus { outline: none; }
 .leaders details a { overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 4px; }
 .leaders details[open] > div { animation: detail-arrive 1000ms cubic-bezier(.4,0,.2,1); }
 .leaders details h4 { font-size: 15px; margin-top: 22px; }
+.people-story-links { display: grid; gap: 12px; margin-top: 24px; }
+.people-story-links .arrow-link { display: flex; justify-content: space-between; width: 100%; margin-top: 0; }
 .people-jump-links { display: flex; flex-wrap: wrap; gap: 16px 28px; margin-top: 24px; }
 .service-navigation { display: flex; flex-wrap: wrap; gap: 12px 32px; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
 .service-navigation a { display: inline-flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; padding-block: 8px; font-size: 15px; font-weight: 500; border-bottom: 2px solid transparent; transition: color 180ms, border-color 180ms; }

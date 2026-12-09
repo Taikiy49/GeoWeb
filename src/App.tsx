@@ -571,8 +571,10 @@ function People() {
               sound, constructible solutions tailored to the demands of Hawaii
               and the Pacific Basin.
             </p>
-            <ArrowLink to="/projects#project-place-story">Follow the team’s work</ArrowLink>
-            <ArrowLink to="/careers">Find your place at Geolabs</ArrowLink>
+            <div className="people-story-links">
+              <ArrowLink to="/projects#project-place-story">Follow the team’s work</ArrowLink>
+              <ArrowLink to="/careers">Find your place at Geolabs</ArrowLink>
+            </div>
           </div>
         </div>
       </section>
