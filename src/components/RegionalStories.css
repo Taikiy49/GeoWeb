@@ -11,8 +11,6 @@
 .regional-stage { display: grid; grid-template-columns: 1.7fr 1fr; min-height: 440px; background: var(--ink); }
 .regional-scene { position: relative; min-width: 0; isolation: isolate; overflow: hidden; color: var(--white); }
 .regional-scene-media { margin: 0; }
-.regional-stage-text { grid-template-columns: 1fr 1.7fr; min-height: 0; }
-.regional-stage-text .regional-scene { min-height: 0; border-inline-end: 1px solid var(--muted); }
 .regional-scene-image { position: relative; aspect-ratio: 16 / 9; overflow: hidden; animation: regional-photo-settle 550ms var(--ease-out) both; }
 .regional-scene-image::after { position: absolute; inset: 0; content: ""; background: linear-gradient(180deg, rgba(0,0,0,.6), transparent 60%, rgba(0,0,0,.8)); }
 .regional-scene-image img { width: 100%; height: 100%; object-fit: cover; }
@@ -41,7 +39,6 @@
 .regional-step-controls button:disabled { opacity: .4; }
 .regional-step-controls button:not(:disabled):is(:hover, :active) { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
 .regional-timeline { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin: 0; padding: 18px 12px 24px; list-style: none; background: var(--soft); }
-.regional-timeline-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .regional-timeline li { position: relative; min-width: 0; }
 .regional-timeline li::before { position: absolute; top: 13px; left: 0; right: 0; height: 2px; background: var(--yellow); content: ""; }
 .regional-timeline button { position: relative; display: flex; flex-direction: column; align-items: flex-start; width: 100%; height: 100%; padding: 0 12px 10px; text-align: left; border: 0; border-radius: 0; background: transparent; color: var(--ink); }
@@ -54,7 +51,9 @@
 .regional-year { display: block; color: var(--ink); font-family: var(--font-display); font-size: 23px; font-weight: 600; line-height: 1.3; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
 .regional-timeline-image { display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 10; margin-top: 12px; overflow: hidden; background: var(--line); }
 .regional-timeline-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 350ms var(--ease-out); }
-.regional-timeline-image > span { padding: 12px; font-size: 12px; color: var(--muted); }
+.regional-placeholder { position: relative; isolation: isolate; overflow: hidden; background: var(--ink); }
+.regional-placeholder .contour-accent { width: 100%; color: #ffffff36; }
+.regional-timeline-image .regional-placeholder { width: 100%; height: 100%; }
 .regional-milestone-title { display: block; margin-top: 12px; font-size: 13px; line-height: 1.45; font-weight: 500; }
 .regional-timeline-text .regional-milestone-title { max-width: 18ch; font-size: 15px; margin-top: 10px; }
 .regional-milestone-status { display: block; margin-top: 8px; color: var(--muted); font-size: 11px; line-height: 1.5; }
@@ -83,20 +82,18 @@
   .regional-timeline button:hover img, .regional-related-grid a:hover img { transform: scale(1.035); }
 }
 @media (max-width: 1000px) {
-  .regional-stage:not(.regional-stage-text) { grid-template-columns: 1.2fr 1fr; }
+  .regional-stage { grid-template-columns: 1.2fr 1fr; }
   .regional-chapter { padding: 24px; }
   .regional-source-note { display: block; }
 }
 @media (max-width: 760px) {
   .regional-heading { flex-direction: column; align-items: flex-start; gap: 22px; }
-  .regional-stage, .regional-stage:not(.regional-stage-text) { grid-template-columns: 1fr; }
+  .regional-stage { grid-template-columns: 1fr; }
   .regional-stage { min-height: 0; }
-  .regional-stage-text .regional-scene { border-inline-end: 0; border-bottom: 1px solid var(--muted); }
-  .regional-stage-text .regional-chapter { min-height: 0; }
   .regional-scene-title { padding: 24px; }
   .regional-chapter { min-height: 360px; }
   .regional-timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 0; }
-  .regional-timeline-text, .regional-timeline-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .regional-timeline-text { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .waikiki-chapters { grid-template-columns: 1fr; }
   .waikiki-story-photo img { max-height: 420px; aspect-ratio: 16 / 10; }
@@ -115,7 +112,6 @@
   .regional-timeline { padding-inline: 4px; }
   .regional-timeline button { padding-inline: 10px; }
   .regional-year { font-size: 21px; }
-  .regional-timeline-image > span { padding: 8px; font-size: 11px; }
   .regional-milestone-title { font-size: 12px; }
   .regional-related-grid { grid-template-columns: 1fr; }
 }
