@@ -304,6 +304,16 @@
   "rewrites": [
     {
       "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "www\\.geolabs\\.net"
+        }
+      ],
+      "destination": "/robots-production.txt"
+    },
+    {
+      "source": "/robots.txt",
       "missing": [
         {
           "type": "host",
@@ -333,6 +343,21 @@
     },
     {
       "source": "/:path*",
+      "missing": [
+        {
+          "type": "host",
+          "value": "www\\.geolabs\\.net"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/",
       "missing": [
         {
           "type": "host",

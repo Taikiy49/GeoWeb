@@ -39,7 +39,9 @@ for (const path of [...publicPaths, "/404"]) {
     `<meta property="og:description" content="${escape(description)}">`,
     `<meta property="og:image" content="${escape(canonicalOrigin + (seo?.image ?? "/brand/geolabs-50th-anniversary.png"))}">`,
     ...(seo ? [`<link rel="canonical" href="${url}">`, `<meta property="og:url" content="${url}">`] : ['<meta name="robots" content="noindex, nofollow">']),
-    ...(path === "/" ? [`<script type="application/ld+json">${JSON.stringify(organization).replace(/</g, "\\u003c")}</script>`] : []),
+    ...(path === "/" ? [
+      '<meta name="google-site-verification" content="6VCv1ccKAnRJvwNVgmabR8KgtGZXonfhJf4YuWZ7PYw">',
+      `<script type="application/ld+json">${JSON.stringify(organization).replace(/</g, "\\u003c")}</script>`] : []),
   ].join("\n");
   const file = path === "/" ? "dist/index.html" : `dist${path}.html`;
   await mkdir(dirname(file), { recursive: true });
