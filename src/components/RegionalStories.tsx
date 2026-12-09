@@ -54,9 +54,11 @@ export function RegionalStories({ compact = false }: { compact?: boolean }) {
   const navigate = useNavigate();
   const milestoneButtons = useRef<(HTMLButtonElement | null)[]>([]);
   const waikiki = params.get("region") !== "ko-olina";
-  const milestones = waikiki ? waikikiConcept : koOlinaConcept;
+  const concept = waikiki ? waikikiConcept : koOlinaConcept;
+  const milestones = compact ? concept.filter(item => item.image) : concept;
+  const displayTitle = (item: Milestone) => compact ? item.photoSource?.subject ?? item.title : item.title;
   const requestedIndex = milestones.findIndex(item => item.year === params.get("milestone"));
-  const selectedIndex = requestedIndex >= 0 ? requestedIndex : 1;
+  const selectedIndex = requestedIndex >= 0 ? requestedIndex : compact && !waikiki ? 0 : 1;
   const selected = milestones[selectedIndex];
   const region = waikiki ? "Waikīkī" : "Ko Olina";
   const photo = selected.image;
@@ -85,8 +87,7 @@ export function RegionalStories({ compact = false }: { compact?: boolean }) {
     <section id="project-regional-stories" className="container regional-stories" aria-labelledby="regional-stories-heading" tabIndex={-1}>
       <div className="regional-heading">
         <div>
-          <h2 id="regional-stories-heading">Places over time</h2>
-          <p>Two places. Many chapters. Follow a shoreline through the years.</p>
+          <h2 id="regional-stories-heading">{compact ? "Explore Waikīkī and Ko Olina" : "Places over time"}</h2>
         </div>
         <div className="regional-selector" role="group" aria-label="Choose a regional story">
           <button aria-pressed={!waikiki} aria-controls="regional-story-content" onClick={() => selectRegion("ko-olina")}>Ko Olina</button>
@@ -104,43 +105,43 @@ export function RegionalStories({ compact = false }: { compact?: boolean }) {
                 {" · Formatted for web"}
               </> : <>Photo: {selected.credit}</>}</figcaption>
             </figure>}
-            <div className="regional-scene-title"><h3>{region}</h3><p>{waikiki ? "2014–2022" : "1959–2025"}<span>Proposed chronology</span></p></div>
+            <div className="regional-scene-title"><h3>{region}</h3>{!compact && <p>{waikiki ? "2014–2022" : "1959–2025"}<span>Proposed chronology</span></p>}</div>
           </div>
           <div className="regional-chapter" id="regional-selected-chapter" aria-labelledby="regional-chapter-title">
-            <div className="regional-chapter-top"><span className="regional-status">{selected.verified ? "Completed August 2016" : "Draft chronology"}</span><span>{selectedIndex + 1} / {milestones.length}</span></div>
+            <div className="regional-chapter-top">{(selected.verified || !compact) && <span className="regional-status">{selected.verified ? "Completed August 2016" : "Draft chronology"}</span>}<span>{selectedIndex + 1} / {milestones.length}</span></div>
             <div className="regional-chapter-copy" key={`${region}-${selected.year}`}>
-              <span className="regional-selected-year">{selected.year}</span>
-              <h4 id="regional-chapter-title">{selected.title}</h4>
-              <p>{selected.description ? selected.description : selected.pending ? `${selected.pending}. This chapter is part of the original Wix concept.` : `A proposed chapter in the ${region} story. Its date and Geolabs’ role are awaiting review.`}</p>
-              {selected.to && <Link to={selected.to} state={storyState}>{selected.verified ? "Read the project story" : "Explore the draft story"} <ArrowUpRight size={18} aria-hidden="true" /></Link>}
+              {(selected.verified || !compact) && <span className="regional-selected-year">{selected.year}</span>}
+              <h4 id="regional-chapter-title">{displayTitle(selected)}</h4>
+              {(selected.description || !compact) && <p>{selected.description || selected.pending || "Confirm the date and Geolabs’ role."}</p>}
+              {selected.to && (selected.verified || !compact) && <Link to={selected.to} state={storyState}>{selected.verified ? "Read the project story" : "Explore the draft story"} <ArrowUpRight size={18} aria-hidden="true" /></Link>}
             </div>
             <div className="regional-step-controls">
-              <span>Explore the timeline</span>
-              <button aria-label="Previous milestone" disabled={selectedIndex === 0} onClick={() => selectMilestone(selectedIndex - 1)}><ArrowLeft size={19} aria-hidden="true" /></button>
-              <button aria-label="Next milestone" disabled={selectedIndex === milestones.length - 1} onClick={() => selectMilestone(selectedIndex + 1)}><ArrowRight size={19} aria-hidden="true" /></button>
+              <span>{compact ? "Browse locations" : "Explore the timeline"}</span>
+              <button aria-label={compact ? "Previous location" : "Previous milestone"} disabled={selectedIndex === 0} onClick={() => selectMilestone(selectedIndex - 1)}><ArrowLeft size={19} aria-hidden="true" /></button>
+              <button aria-label={compact ? "Next location" : "Next milestone"} disabled={selectedIndex === milestones.length - 1} onClick={() => selectMilestone(selectedIndex + 1)}><ArrowRight size={19} aria-hidden="true" /></button>
             </div>
           </div>
         </div>
-        <ol className={`regional-timeline${waikiki ? " regional-timeline-text" : ""}`} aria-label={`${region} proposed milestones`} aria-describedby="regional-concept-note">
+        <ol className={`regional-timeline${waikiki ? " regional-timeline-text" : ""}${compact && !waikiki ? " regional-timeline-four" : ""}`} aria-label={`${region} ${compact ? "locations" : "proposed milestones"}`} aria-describedby={compact ? undefined : "regional-concept-note"}>
           {milestones.map((milestone, index) => <li key={`${region}-${milestone.year}`}>
-            <button ref={element => { milestoneButtons.current[index] = element; }} aria-pressed={selectedIndex === index} aria-controls="regional-selected-chapter" aria-label={`${milestone.year}: ${milestone.title}`} onClick={() => selectMilestone(index)} onKeyDown={event => {
+            <button ref={element => { milestoneButtons.current[index] = element; }} aria-pressed={selectedIndex === index} aria-controls="regional-selected-chapter" aria-label={compact ? displayTitle(milestone) : `${milestone.year}: ${milestone.title}`} onClick={() => selectMilestone(index)} onKeyDown={event => {
               const target = event.key === "ArrowRight" ? (index + 1) % milestones.length : event.key === "ArrowLeft" ? (index + milestones.length - 1) % milestones.length : event.key === "Home" ? 0 : event.key === "End" ? milestones.length - 1 : -1;
               if (target >= 0) { event.preventDefault(); selectMilestone(target, true); }
             }}>
               <span className="regional-timeline-node" aria-hidden="true" />
-              <span className="regional-year">{milestone.year}</span>
+              {(milestone.verified || !compact) && <span className="regional-year">{milestone.year}</span>}
               {!waikiki && <span className="regional-timeline-image">{milestone.image ? <StoryPhoto name={milestone.image} alt="" /> : <span>{index === 0 ? "Earlier chapter" : "Next chapter"}</span>}</span>}
-              <span className="regional-milestone-title">{milestone.title}</span>
-              {waikiki && <small className="regional-milestone-status">{milestone.verified ? "Completed project" : "Draft chapter"}</small>}
+              <span className="regional-milestone-title">{displayTitle(milestone)}</span>
+              {waikiki && !compact && <small className="regional-milestone-status">{milestone.verified ? "Completed project" : "Draft chapter"}</small>}
             </button>
           </li>)}
         </ol>
-        <p className="sr-only" role="status">{region}: {selected.year}, {selected.title} selected.</p>
+        <p className="sr-only" role="status">{region}: {displayTitle(selected)} selected.</p>
       </div>
-      <div className="regional-source-note">
+      {!compact && <div className="regional-source-note">
         <p id="regional-concept-note"><strong>Proposed {region} chronology.</strong> {waikiki ? "International Market Place was completed in August 2016. The other milestones reproduce the Wix concept. Their dates and Geolabs’ role await review. Photo captions identify the location and the year photographed." : "Years reproduce the Wix concept. Dates, photographs and Geolabs’ role are awaiting review."}</p>
         <Link className="regional-development-link" to="/drafts">Stories in development <ArrowUpRight size={15} aria-hidden="true" /></Link>
-      </div>
+      </div>}
       {waikiki && !compact && <div className="waikiki-chapters">
         <ol className="waikiki-history">
           <li><span className="regional-year">1960s–1970s</span><h4>A gathering place</h4><p>The project story recalls Duke Kahanamoku’s restaurant and the crowds who came to hear Don Ho, followed by the open-air market’s small vendors.</p></li>
@@ -148,7 +149,7 @@ export function RegionalStories({ compact = false }: { compact?: boolean }) {
         </ol>
         <figure className="waikiki-story-photo"><StoryPhoto name="marketplace" alt="The reimagined International Market Place in Waikīkī" /><figcaption>International Market Place · Photo: International Market Place</figcaption></figure>
       </div>}
-      {waikiki && <div className="regional-related">
+      {waikiki && !compact && <div className="regional-related">
         <h4>More Waikīkī project stories in development</h4>
         <div className="regional-related-grid">
           <Link to="/drafts/hilton-grand-islander" state={storyState}><div><StoryPhoto name="gallery-hilton-grand-islander" alt="Hilton Grand Islander" /></div><span>Hilton Grand Islander <ArrowUpRight size={17} aria-hidden="true" /></span><small>Under construction</small></Link>

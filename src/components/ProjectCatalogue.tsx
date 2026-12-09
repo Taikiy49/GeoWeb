@@ -70,7 +70,7 @@ export function ProjectCatalogue({ projects }: { projects: Project[] }) {
       <div className="portfolio-results-bar catalogue-results-bar">
         <p className="result-count" aria-live="polite">{found.length} {found.length === 1 ? "project" : "projects"}</p>
         <Link className="catalogue-regions-link" to={`${location.pathname}${location.search}#project-regional-stories`}>
-          Places over time <ArrowDown size={16} aria-hidden="true" />
+          Explore Waikīkī and Ko Olina <ArrowDown size={16} aria-hidden="true" />
         </Link>
         <div className="portfolio-view" role="group" aria-label="Project display">
           <button aria-pressed={!listView} onClick={() => update("view", "")}><LayoutGrid size={17} aria-hidden="true" /> Gallery</button>

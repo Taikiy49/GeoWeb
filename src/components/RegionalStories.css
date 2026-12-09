@@ -26,6 +26,7 @@
 .regional-scene figcaption a:focus-visible { outline-color: var(--yellow); }
 .regional-chapter { display: flex; flex-direction: column; min-width: 0; padding: 28px clamp(24px, 2.7vw, 42px); color: var(--white); }
 .regional-chapter-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.regional-chapter-top > span:last-child { margin-inline-start: auto; }
 .regional-status { display: inline-block; padding: 3px 8px; color: var(--yellow); border: 1px solid var(--yellow); font-size: 12px; font-weight: 500; }
 .regional-chapter-copy { flex: 1; padding-block: 22px; animation: regional-chapter-enter 300ms var(--ease-out) both; }
 .regional-selected-year { display: block; color: var(--yellow); font-family: var(--font-display); font-size: clamp(44px, 4.5vw, 64px); line-height: 1.1; letter-spacing: -.04em; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -40,7 +41,7 @@
 .regional-step-controls button:disabled { opacity: .4; }
 .regional-step-controls button:not(:disabled):is(:hover, :active) { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
 .regional-timeline { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin: 0; padding: 18px 12px 24px; list-style: none; background: var(--soft); }
-.regional-timeline-text { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.regional-timeline-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .regional-timeline li { position: relative; min-width: 0; }
 .regional-timeline li::before { position: absolute; top: 13px; left: 0; right: 0; height: 2px; background: var(--yellow); content: ""; }
 .regional-timeline button { position: relative; display: flex; flex-direction: column; align-items: flex-start; width: 100%; height: 100%; padding: 0 12px 10px; text-align: left; border: 0; border-radius: 0; background: transparent; color: var(--ink); }
@@ -95,7 +96,7 @@
   .regional-scene-title { padding: 24px; }
   .regional-chapter { min-height: 360px; }
   .regional-timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 0; }
-  .regional-timeline-text { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .regional-timeline-text, .regional-timeline-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .waikiki-chapters { grid-template-columns: 1fr; }
   .waikiki-story-photo img { max-height: 420px; aspect-ratio: 16 / 10; }

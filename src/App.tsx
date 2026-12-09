@@ -53,22 +53,6 @@ import { formatPhone, phoneHref } from "./data/phone";
 import { getLegacyDestination } from "./data/legacyRoutes";
 
 const photoDimensions: Record<string, number[]> = imageSizes;
-const projectCatalogue: Project[] = [
-  ...projects,
-  ...unfinishedStories.filter((story) => story.gallery).map((story): Project => ({
-    slug: story.slug,
-    title: story.title,
-    location: story.location || "",
-    image: story.image || "",
-    credit: story.credit,
-    market: "Under construction",
-    summary: "This project page is under construction.",
-    body: [],
-    source: story.source || "New Projects",
-    draft: true,
-  })),
-];
-
 function Meta({
   title,
   description,
@@ -456,7 +440,7 @@ function Projects() {
     <div className="content-band light-surface">
       <PlaceStory id="project-place-story" />
       <RegionalStories compact />
-      <div id="project-catalogue" tabIndex={-1}><ProjectCatalogue projects={projectCatalogue} /></div>
+      <div id="project-catalogue" tabIndex={-1}><ProjectCatalogue projects={projects} /></div>
     </div>
   </>;
 }
