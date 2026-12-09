@@ -138,7 +138,7 @@ export function RegionalStories({ compact = false }: { compact?: boolean }) {
         </ol>
         <p className="sr-only" role="status">{region}: {displayTitle(selected)} selected.</p>
       </div>
-      {compact && <div className="regional-source-note"><p>Timeline years provide regional context. Individual project dates are listed in the project stories where available.</p></div>}
+      {compact && <div className="regional-source-note"><p>The years shown are for regional context. The International Market Place project story lists Geolabs’ role and the documented completion date.</p></div>}
       {!compact && <div className="regional-source-note">
         <p id="regional-concept-note"><strong>Proposed {region} chronology.</strong> {waikiki ? "International Market Place was completed in August 2016. The other milestones reproduce the Wix concept. Their dates and Geolabs’ role await review." : "Years reproduce the Wix concept. Dates, photographs and Geolabs’ role are awaiting review."}</p>
         <Link className="regional-development-link" to="/drafts">Stories in development <ArrowUpRight size={15} aria-hidden="true" /></Link>
