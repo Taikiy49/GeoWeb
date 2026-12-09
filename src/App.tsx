@@ -220,6 +220,10 @@ function Home() {
           <h2>Rooted in Hawaiʻi since 1975.</h2>
           <p className="home-origin-note">Employee-owned since 1991.</p>
           <ArrowLink to="/about">About our company</ArrowLink>
+          <figure className="about-source-photo">
+            <Photo name="about-support" alt="Workers on a steep slope covered with wire mesh" />
+            <figcaption>Pali Highway Landslide Mitigation, Oʻahu (2019)</figcaption>
+          </figure>
         </div>
         <div>
           <p className="lead">
