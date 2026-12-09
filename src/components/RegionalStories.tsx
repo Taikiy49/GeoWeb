@@ -6,7 +6,8 @@ import imageSizes from "../data/image-sizes.json";
 import "./RegionalStories.css";
 
 const photoDimensions: Record<string, number[]> = imageSizes;
-type Milestone = { year: string; title: string; image?: string; credit?: string; to?: string; pending?: string; verified?: boolean; description?: string };
+type PhotoSource = { subject: string; year: string; url: string; license: "BY 2.0" | "BY 3.0" | "BY-SA 2.0" | "BY-SA 3.0" };
+type Milestone = { year: string; title: string; image?: string; credit?: string; photoSource?: PhotoSource; to?: string; pending?: string; verified?: boolean; description?: string };
 
 // These are Wix concept years, not verified engagement or completion dates.
 const koOlinaConcept: Milestone[] = [
@@ -18,12 +19,27 @@ const koOlinaConcept: Milestone[] = [
   { year: "2025", title: "Ecology Center", pending: "Project information awaiting review" },
 ];
 const waikikiConcept: Milestone[] = [
-  { year: "2014", title: "Outrigger Reef Renovation" },
+  { year: "2014", title: "Outrigger Reef Renovation", image: "waikiki-outrigger-reef", credit: "hh oldman", photoSource: {
+    subject: "Outrigger Reef Waikiki Beach Resort", year: "2012",
+    url: "https://commons.wikimedia.org/wiki/File:Waik%C4%ABk%C4%AB,_Honolulu,_HI_96815,_USA_-_panoramio_(58).jpg", license: "BY 3.0",
+  } },
   { year: "2016", title: "International Market Place", image: "marketplace", credit: "International Market Place", to: "/projects/international-marketplace", verified: true, description: "A gathering place, reimagined. Highly variable ground, protected trees and archaeological concerns shaped the foundation work. Geotechnical engineers: SME and Geolabs, Inc." },
-  { year: "2017", title: "Waikīkī Beach Walk Phase 2" },
-  { year: "2018", title: "Ritz-Carlton Residences" },
-  { year: "2019", title: "Queen Kapiʻolani Hotel" },
-  { year: "2022", title: "Royal Hawaiian Center" },
+  { year: "2017", title: "Waikīkī Beach Walk Phase 2", image: "waikiki-beach-walk", credit: "Prayitno", photoSource: {
+    subject: "Waikīkī Beach Walk shops along Lewers Street", year: "2014",
+    url: "https://commons.wikimedia.org/wiki/File:Waikiki_Beachwalk_(15212023058).jpg", license: "BY 2.0",
+  } },
+  { year: "2018", title: "Ritz-Carlton Residences", image: "waikiki-ritz-carlton", credit: "Tony Webster", photoSource: {
+    subject: "The Ritz-Carlton Residences, Waikīkī Beach entrance", year: "2020",
+    url: "https://commons.wikimedia.org/wiki/File:The_Ritz-Carlton_Residences,_Waikiki_Beach_(49539697832).jpg", license: "BY 2.0",
+  } },
+  { year: "2019", title: "Queen Kapiʻolani Hotel", image: "waikiki-queen-kapiolani", credit: "Warren LeMay", photoSource: {
+    subject: "Queen Kapiʻolani Hotel exterior", year: "2022",
+    url: "https://www.flickr.com/photos/warrenlemay/52268701450", license: "BY-SA 2.0",
+  } },
+  { year: "2022", title: "Royal Hawaiian Center", image: "waikiki-royal-hawaiian-center", credit: "Peaceray", photoSource: {
+    subject: "Royal Hawaiian Center courtyard", year: "2022",
+    url: "https://commons.wikimedia.org/wiki/File:Royal_Hawaiian_Center.jpg", license: "BY-SA 3.0",
+  } },
 ];
 
 function StoryPhoto({ name, alt }: { name: string; alt: string }) {
@@ -44,6 +60,7 @@ export function RegionalStories({ compact = false }: { compact?: boolean }) {
   const selected = milestones[selectedIndex];
   const region = waikiki ? "Waikīkī" : "Ko Olina";
   const photo = selected.image;
+  const photoSource = selected.photoSource;
   const projectReturnTo = location.pathname === "/projects"
     ? `${location.pathname}${location.search}#project-regional-stories` : undefined;
   const storyState = projectReturnTo ? { projectReturnTo } : undefined;
@@ -80,8 +97,12 @@ export function RegionalStories({ compact = false }: { compact?: boolean }) {
         <div className={`regional-stage${photo ? "" : " regional-stage-text"}`}>
           <div className="regional-scene">
             {photo && <figure className="regional-scene-media">
-              <div className="regional-scene-image" key={photo}><StoryPhoto name={photo} alt={selected.title} /></div>
-              <figcaption>Photo: {selected.credit}</figcaption>
+              <div className="regional-scene-image" key={photo}><StoryPhoto name={photo} alt={photoSource?.subject ?? selected.title} /></div>
+              <figcaption>{photoSource ? <>
+                {photoSource.subject} ({photoSource.year}) · Photo: <a href={photoSource.url}>{selected.credit}</a>
+                {" · "}<a href={`https://creativecommons.org/licenses/${photoSource.license.toLowerCase().replace(" ", "/")}/`}>CC {photoSource.license}</a>
+                {" · Resized"}
+              </> : <>Photo: {selected.credit}</>}</figcaption>
             </figure>}
             <div className="regional-scene-title"><h3>{region}</h3><p>{waikiki ? "2014–2022" : "1959–2025"}<span>Proposed chronology</span></p></div>
           </div>
@@ -117,7 +138,7 @@ export function RegionalStories({ compact = false }: { compact?: boolean }) {
         <p className="sr-only" role="status">{region}: {selected.year}, {selected.title} selected.</p>
       </div>
       <div className="regional-source-note">
-        <p id="regional-concept-note"><strong>Proposed {region} chronology.</strong> {waikiki ? "International Market Place was completed in August 2016. The other milestones reproduce the Wix concept. Their dates, photographs and Geolabs’ role await review." : "Years reproduce the Wix concept. Dates, photographs and Geolabs’ role are awaiting review."}</p>
+        <p id="regional-concept-note"><strong>Proposed {region} chronology.</strong> {waikiki ? "International Market Place was completed in August 2016. The other milestones reproduce the Wix concept. Their dates and Geolabs’ role await review. Photo captions identify the location and the year photographed." : "Years reproduce the Wix concept. Dates, photographs and Geolabs’ role are awaiting review."}</p>
         <Link className="regional-development-link" to="/drafts">Stories in development <ArrowUpRight size={15} aria-hidden="true" /></Link>
       </div>
       {waikiki && !compact && <div className="waikiki-chapters">

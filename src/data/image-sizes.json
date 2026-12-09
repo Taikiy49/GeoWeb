@@ -414,5 +414,25 @@
   "ka-haku-timeshare": [
     800,
     533
+  ],
+  "waikiki-beach-walk": [
+    1440,
+    960
+  ],
+  "waikiki-outrigger-reef": [
+    1440,
+    1080
+  ],
+  "waikiki-queen-kapiolani": [
+    1024,
+    835
+  ],
+  "waikiki-ritz-carlton": [
+    1440,
+    913
+  ],
+  "waikiki-royal-hawaiian-center": [
+    1080,
+    1440
   ]
 }
