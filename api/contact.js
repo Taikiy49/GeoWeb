@@ -1,9 +1,54 @@
 const limits = { firstName: 100, lastName: 100, email: 254, phone: 40, message: 1500 };
 
+async function sendWithMicrosoft({ tenant, client, secret, sender }, email, text) {
+  const tokenResponse = await fetch(
+    `https://login.microsoftonline.com/${encodeURIComponent(tenant)}/oauth2/v2.0/token`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        client_id: client,
+        client_secret: secret,
+        scope: 'https://graph.microsoft.com/.default',
+        grant_type: 'client_credentials',
+      }),
+      signal: AbortSignal.timeout(3500),
+    },
+  );
+  if (!tokenResponse.ok) throw new Error('Microsoft authentication failed');
+  const { access_token: token } = await tokenResponse.json();
+  if (!token) throw new Error('Microsoft did not return an access token');
+
+  const response = await fetch(
+    `https://graph.microsoft.com/v1.0/users/${encodeURIComponent(sender)}/sendMail`,
+    {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: {
+          subject: 'Geolabs website inquiry',
+          body: { contentType: 'Text', content: text },
+          toRecipients: [{ emailAddress: { address: 'hawaii@geolabs.net' } }],
+          replyTo: [{ emailAddress: { address: email } }],
+        },
+      }),
+      signal: AbortSignal.timeout(7000),
+    },
+  );
+  return response.status === 202;
+}
+
 export default async function contact(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   const { RESEND_API_KEY, CONTACT_FROM_EMAIL } = process.env;
-  const ready = Boolean(RESEND_API_KEY && CONTACT_FROM_EMAIL);
+  const microsoft = {
+    tenant: process.env.MS_TENANT_ID,
+    client: process.env.MS_CLIENT_ID,
+    secret: process.env.MS_CLIENT_SECRET,
+    sender: process.env.MS_SENDER_EMAIL,
+  };
+  const useMicrosoft = Object.values(microsoft).every(Boolean);
+  const ready = useMicrosoft || Boolean(RESEND_API_KEY && CONTACT_FROM_EMAIL);
   if (req.method === 'GET') return res.json({ ready });
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'GET, POST');
@@ -25,7 +70,12 @@ export default async function contact(req, res) {
     fields[field] = value.trim();
   }
   if (!/^[^\s@,<>]+@[^\s@,<>]+\.[^\s@,<>]+$/.test(fields.email)) return res.status(400).json({ error: 'Enter a valid email address.' });
+  const text = `${fields.message}\n\n${fields.firstName} ${fields.lastName}\nEmail: ${fields.email}\nPhone: ${fields.phone || 'Not provided'}`;
   try {
+    if (useMicrosoft) {
+      if (await sendWithMicrosoft(microsoft, fields.email, text)) return res.json({ accepted: true });
+      return res.status(502).json({ error: 'Microsoft 365 could not confirm your submission.' });
+    }
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': `contact/${key}` },
@@ -34,7 +84,7 @@ export default async function contact(req, res) {
         to: ['hawaii@geolabs.net'],
         reply_to: fields.email,
         subject: 'Geolabs website inquiry',
-        text: `${fields.message}\n\n${fields.firstName} ${fields.lastName}\nEmail: ${fields.email}\nPhone: ${fields.phone || 'Not provided'}`,
+        text,
       }),
       signal: AbortSignal.timeout(8000),
     });
