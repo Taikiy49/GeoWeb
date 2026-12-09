@@ -12,31 +12,31 @@ type Milestone = { year: string; title: string; image?: string; credit?: string;
 // These are Wix concept years, not verified engagement or completion dates.
 const koOlinaConcept: Milestone[] = [
   { year: "1959", title: "Old Ko Olina", pending: "Historic imagery awaiting review" },
-  { year: "1986", title: "Ko Olina Lagoons", image: "lagoon", credit: "Aloha Secrets", to: "/drafts/koolina-lagoons" },
-  { year: "2003", title: "Marriott’s Ko Olina Beach Club", image: "marriott", credit: "Marriott", to: "/drafts/marriott" },
-  { year: "2007", title: "Ko Olina Beach Villas", image: "villas", credit: "Vacation Koʻolina", to: "/drafts/beach-villas" },
-  { year: "2011", title: "Aulani", image: "aulani", credit: "Disney Vacation Club", to: "/drafts/aulani" },
+  { year: "1986", title: "Ko Olina Lagoons", description: "Four sheltered lagoons line the Ko Olina coast, with sandy beaches and calm water for swimming.", image: "lagoon", credit: "Aloha Secrets", to: "/drafts/koolina-lagoons" },
+  { year: "2003", title: "Marriott’s Ko Olina Beach Club", description: "Marriott’s Ko Olina Beach Club sits along the resort’s man-made lagoons, with guest villas and landscaped grounds beside the water.", image: "marriott", credit: "Marriott", to: "/drafts/marriott" },
+  { year: "2007", title: "Ko Olina Beach Villas", description: "The Beach Villas sit beside Ko Olina’s man-made lagoons, with oceanfront accommodations overlooking the sheltered shoreline.", image: "villas", credit: "Vacation Koʻolina", to: "/drafts/beach-villas" },
+  { year: "2011", title: "Aulani", description: "Aulani brings Hawaiian storytelling, art, and family activities to a beachfront resort with pools and gardens.", image: "aulani", credit: "Disney Vacation Club", to: "/drafts/aulani" },
   { year: "2025", title: "Ecology Center", pending: "Project information awaiting review" },
 ];
 const waikikiConcept: Milestone[] = [
-  { year: "2014", title: "Outrigger Reef Renovation", image: "waikiki-outrigger-reef", credit: "hh oldman", photoSource: {
+  { year: "2014", title: "Outrigger Reef Renovation", description: "Outrigger Reef Waikiki Beach Resort sits directly on the beach, where the hotel opens toward the shoreline.", image: "waikiki-outrigger-reef", credit: "hh oldman", photoSource: {
     subject: "Outrigger Reef Waikiki Beach Resort",
     url: "https://commons.wikimedia.org/wiki/File:Waik%C4%ABk%C4%AB,_Honolulu,_HI_96815,_USA_-_panoramio_(58).jpg", license: "BY 3.0",
   } },
   { year: "2016", title: "International Market Place", image: "marketplace", credit: "International Market Place", to: "/projects/international-marketplace", verified: true, description: "A gathering place, reimagined. Highly variable ground, protected trees and archaeological concerns shaped the foundation work. Geotechnical engineers: SME and Geolabs, Inc." },
-  { year: "2017", title: "Waikīkī Beach Walk Phase 2", image: "waikiki-beach-walk", credit: "Prayitno", photoSource: {
+  { year: "2017", title: "Waikīkī Beach Walk Phase 2", description: "Along Lewers Street, shops and open-air walkways bring street life into the heart of Waikīkī.", image: "waikiki-beach-walk", credit: "Prayitno", photoSource: {
     subject: "Waikīkī Beach Walk shops along Lewers Street",
     url: "https://commons.wikimedia.org/wiki/File:Waikiki_Beachwalk_(15212023058).jpg", license: "BY 2.0",
   } },
-  { year: "2018", title: "Ritz-Carlton Residences", image: "waikiki-ritz-carlton", credit: "Tony Webster", photoSource: {
+  { year: "2018", title: "Ritz-Carlton Residences", description: "The Ritz-Carlton Residences rise above Kalaimoku Street in Waikīkī.", image: "waikiki-ritz-carlton", credit: "Tony Webster", photoSource: {
     subject: "The Ritz-Carlton Residences, Waikīkī Beach entrance",
     url: "https://commons.wikimedia.org/wiki/File:The_Ritz-Carlton_Residences,_Waikiki_Beach_(49539697832).jpg", license: "BY 2.0",
   } },
-  { year: "2019", title: "Queen Kapiʻolani Hotel", image: "waikiki-queen-kapiolani", credit: "Warren LeMay", photoSource: {
+  { year: "2019", title: "Queen Kapiʻolani Hotel", description: "The Queen Kapiʻolani Hotel pairs a concrete tower with an arched entrance and a decorative palm-frond screen.", image: "waikiki-queen-kapiolani", credit: "Warren LeMay", photoSource: {
     subject: "Queen Kapiʻolani Hotel exterior",
     url: "https://www.flickr.com/photos/warrenlemay/52268701450", license: "BY-SA 2.0",
   } },
-  { year: "2022", title: "Royal Hawaiian Center", image: "waikiki-royal-hawaiian-center", credit: "Warren LeMay", photoSource: {
+  { year: "2022", title: "Royal Hawaiian Center", description: "Shops and restaurants line Kalākaua Avenue, with open-air passages leading into the center’s landscaped courtyard.", image: "waikiki-royal-hawaiian-center", credit: "Warren LeMay", photoSource: {
     subject: "Royal Hawaiian Center on Kalākaua Avenue",
     url: "https://www.flickr.com/photos/warrenlemay/52269509072", license: "BY-SA 2.0",
   } },
