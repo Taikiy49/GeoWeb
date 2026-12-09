@@ -38,9 +38,10 @@ export function LeadershipGallery() {
       <div className="profile-content" key={leader.name}>
         <div className="profile-heading"><h2 id="profile-name">{leader.name}</h2><p>{leader.role}</p></div>
         {leader.education ? <dl className="profile-credentials">
-          <div><dt>Years of Experience</dt><dd>{leader.experience}</dd></div>
+          <div><dt>{leader.experienceLabel || "Years of Experience"}</dt><dd>{leader.experience}</dd></div>
           <div><dt>Education</dt><dd>{leader.education.map(text => <p key={text}>{text}</p>)}</dd></div>
-          <div><dt>Professional Registration</dt><dd>{leader.registration?.split("; ").map(text => <p key={text}>{text}</p>)}</dd></div>
+          {leader.registration && <div><dt>Professional Registration</dt><dd>{leader.registration.split("; ").map(text => <p key={text}>{text}</p>)}</dd></div>}
+          {leader.background && <div><dt>Professional background</dt><dd>{leader.background.map(text => <p key={text}>{text}</p>)}</dd></div>}
           <div><dt>Email</dt><dd><a className="arrow-link" href={`mailto:${leader.email}`}>{leader.email}<ArrowUpRight size={18} aria-hidden="true" /></a></dd></div>
         </dl> : <p className="profile-construction">Profile under construction</p>}
         <nav className="profile-navigation" aria-label="Browse leadership profiles">

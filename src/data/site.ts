@@ -460,7 +460,20 @@ export const leaders = [
     ],
     registration: "State of Hawaii, Registered Civil Engineer",
   },
-  { name: "Payton Kiuchi", role: "Chief Financial Officer", image: "payton" },
+  {
+    name: "Payton Kiuchi",
+    role: "Chief Financial Officer",
+    image: "payton",
+    email: "payton.kiuchi@geolabs.net",
+    experienceLabel: "Professional experience",
+    experience: "Accounting and finance experience since 2008; with Geolabs since December 2023.",
+    education: ["University of Hawaii at Manoa"],
+    background: [
+      "HMSA — AVP, Controller (March 2020–November 2023). Led the Financial Services department.",
+      "KPMG US — audit roles (September 2008–March 2020), progressing from Audit Associate to Audit Senior Manager.",
+      "Matsuno, Fukuya & Co., CPAs — part-time tax internships (February–April 2007 and February–April 2008).",
+    ],
+  },
 ];
 export const awards = [
   [
