@@ -26,9 +26,9 @@ const waikikiConcept: Milestone[] = [
   { year: "2022", title: "Royal Hawaiian Center" },
 ];
 
-function StoryPhoto({ name, alt, eager = false }: { name: string; alt: string; eager?: boolean }) {
+function StoryPhoto({ name, alt }: { name: string; alt: string }) {
   return <img src={image(name)} alt={alt} width={photoDimensions[name]?.[0]}
-    height={photoDimensions[name]?.[1]} loading={eager ? "eager" : "lazy"} decoding="async" data-subject={name} />;
+    height={photoDimensions[name]?.[1]} loading="lazy" decoding="async" data-subject={name} />;
 }
 
 /** Photographic regional chronology; source concepts remain distinct from verified work. */
@@ -43,10 +43,7 @@ export function RegionalStories({ compact = false }: { compact?: boolean }) {
   const selectedIndex = requestedIndex >= 0 ? requestedIndex : 1;
   const selected = milestones[selectedIndex];
   const region = waikiki ? "Waikīkī" : "Ko Olina";
-  const photo = selected.image || (waikiki ? "marketplace" : "lagoon");
-  const photoCredit = selected.image ? `${selected.title} · Photo: ${selected.credit}`
-    : waikiki ? "Regional setting: International Market Place · Photo: International Market Place"
-      : "Present-day regional setting: Ko Olina Lagoons · Photo: Aloha Secrets";
+  const photo = selected.image;
   const projectReturnTo = location.pathname === "/projects"
     ? `${location.pathname}${location.search}#project-regional-stories` : undefined;
   const storyState = projectReturnTo ? { projectReturnTo } : undefined;
@@ -80,20 +77,21 @@ export function RegionalStories({ compact = false }: { compact?: boolean }) {
         </div>
       </div>
       <div id="regional-story-content" className="regional-experience">
-        <div className="regional-stage">
-          <figure className="regional-scene">
-            <div className="regional-scene-image" key={photo}><StoryPhoto name={photo} alt={selected.image ? selected.title : waikiki ? "International Market Place in Waikīkī, shown as a regional setting, not as the selected project" : "Present-day Ko Olina Lagoons, not historic imagery"} eager /></div>
+        <div className={`regional-stage${photo ? "" : " regional-stage-text"}`}>
+          <div className="regional-scene">
+            {photo && <figure className="regional-scene-media">
+              <div className="regional-scene-image" key={photo}><StoryPhoto name={photo} alt={selected.title} /></div>
+              <figcaption>Photo: {selected.credit}</figcaption>
+            </figure>}
             <div className="regional-scene-title"><h3>{region}</h3><p>{waikiki ? "2014–2022" : "1959–2025"}<span>Proposed chronology</span></p></div>
-            <figcaption>{photoCredit}</figcaption>
-          </figure>
+          </div>
           <div className="regional-chapter" id="regional-selected-chapter" aria-labelledby="regional-chapter-title">
             <div className="regional-chapter-top"><span className="regional-status">{selected.verified ? "Completed August 2016" : "Draft chronology"}</span><span>{selectedIndex + 1} / {milestones.length}</span></div>
             <div className="regional-chapter-copy" key={`${region}-${selected.year}`}>
               <span className="regional-selected-year">{selected.year}</span>
               <h4 id="regional-chapter-title">{selected.title}</h4>
               <p>{selected.description ? selected.description : selected.pending ? `${selected.pending}. This chapter is part of the original Wix concept.` : `A proposed chapter in the ${region} story. Its date and Geolabs’ role are awaiting review.`}</p>
-              {selected.to ? <Link to={selected.to} state={storyState}>{selected.verified ? "Read the project story" : "Explore the draft story"} <ArrowUpRight size={18} aria-hidden="true" /></Link>
-                : <Link to={waikiki ? "/projects/international-marketplace" : "/drafts"} state={storyState}>{waikiki ? "Read a verified Waikīkī story" : "View stories in development"}<ArrowUpRight size={18} aria-hidden="true" /></Link>}
+              {selected.to && <Link to={selected.to} state={storyState}>{selected.verified ? "Read the project story" : "Explore the draft story"} <ArrowUpRight size={18} aria-hidden="true" /></Link>}
             </div>
             <div className="regional-step-controls">
               <span>Explore the timeline</span>
@@ -119,7 +117,7 @@ export function RegionalStories({ compact = false }: { compact?: boolean }) {
         <p className="sr-only" role="status">{region}: {selected.year}, {selected.title} selected.</p>
       </div>
       <div className="regional-source-note">
-        <p id="regional-concept-note"><strong>Proposed {region} chronology.</strong> {waikiki ? "International Market Place was completed in August 2016. The other milestones reproduce the Wix concept; their dates, photographs and Geolabs’ role await review." : "Years reproduce the Wix concept. Dates, photographs and Geolabs’ role are awaiting review."} Regional setting photographs do not depict unverified milestones.</p>
+        <p id="regional-concept-note"><strong>Proposed {region} chronology.</strong> {waikiki ? "International Market Place was completed in August 2016. The other milestones reproduce the Wix concept. Their dates, photographs and Geolabs’ role await review." : "Years reproduce the Wix concept. Dates, photographs and Geolabs’ role are awaiting review."}</p>
         <Link className="regional-development-link" to="/drafts">Stories in development <ArrowUpRight size={15} aria-hidden="true" /></Link>
       </div>
       {waikiki && !compact && <div className="waikiki-chapters">

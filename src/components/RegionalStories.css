@@ -10,6 +10,8 @@
 .regional-selector button:active { background: var(--yellow); color: var(--ink); }
 .regional-stage { display: grid; grid-template-columns: 1.7fr 1fr; min-height: 440px; background: var(--ink); }
 .regional-scene { position: relative; min-width: 0; isolation: isolate; overflow: hidden; color: var(--white); }
+.regional-scene-media { position: absolute; inset: 0; margin: 0; }
+.regional-stage-text .regional-scene { min-height: 0; border-inline-end: 1px solid var(--muted); }
 .regional-scene-image { position: absolute; inset: 0; animation: regional-photo-settle 550ms var(--ease-out) both; }
 .regional-scene-image::after { position: absolute; inset: 0; content: ""; background: linear-gradient(180deg, rgba(0,0,0,.6), transparent 60%, rgba(0,0,0,.8)); }
 .regional-scene-image img { width: 100%; height: 100%; object-fit: cover; }
@@ -84,6 +86,9 @@
   .regional-heading { flex-direction: column; align-items: flex-start; gap: 22px; }
   .regional-stage { grid-template-columns: 1fr; }
   .regional-scene { min-height: 300px; }
+  .regional-stage-text { min-height: 0; }
+  .regional-stage-text .regional-scene { border-inline-end: 0; border-bottom: 1px solid var(--muted); }
+  .regional-stage-text .regional-chapter { min-height: 0; }
   .regional-scene-title { padding: 24px; }
   .regional-chapter { min-height: 360px; }
   .regional-timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 0; }
