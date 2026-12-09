@@ -1,3 +1,4 @@
+import { canonicalOrigin, getPageSeo } from "./data/seo";
 import { Fragment, useEffect } from "react";
 import {
   BrowserRouter,
@@ -64,27 +65,38 @@ function Meta({
 }) {
   const { pathname } = useLocation();
   useEffect(() => {
-    document.title = `${title} | Geolabs, Inc.`;
-    const meta = document.querySelector('meta[name="description"]');
-    meta?.setAttribute(
-      "content",
-      description ||
-        "Geotechnical engineering, drilling, construction support, and materials testing in Hawaiʻi and the Pacific Basin. Employee-owned since 1991.",
-    );
-    let robots = document.querySelector('meta[name="robots"]');
-    if (!robots) {
-      robots = document.createElement("meta");
-      robots.setAttribute("name", "robots");
-      document.head.appendChild(robots);
+    const seo = !draft ? getPageSeo(pathname) : undefined;
+    const pageTitle = `${seo?.title || title} | Geolabs, Inc.`;
+    const pageDescription = seo?.description || description || "Geotechnical engineering and drilling services in Hawaiʻi and the Pacific Basin.";
+    document.title = pageTitle;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", pageDescription);
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", pageTitle);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", pageDescription);
+    document.querySelector('meta[property="og:image"]')?.setAttribute("content", canonicalOrigin + (seo?.image || "/brand/geolabs-50th-anniversary.png"));
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (seo) {
+      if (!canonical) {
+        canonical = document.createElement("link");
+        canonical.setAttribute("rel", "canonical");
+        document.head.appendChild(canonical);
+      }
+      const canonicalUrl = canonicalOrigin + (pathname.replace(/\/$/, "") || "/");
+      canonical.setAttribute("href", canonicalUrl);
+      document.querySelector('meta[property="og:url"]')?.setAttribute("content", canonicalUrl);
+    } else {
+      canonical?.remove();
     }
-    robots.setAttribute(
-      "content",
-      draft ||
-        window.location.hostname === "test.geolabs.net" ||
-        window.location.hostname.endsWith(".vercel.app")
-        ? "noindex, nofollow"
-        : "index, follow",
-    );
+    let robots = document.querySelector('meta[name="robots"]');
+    if (!seo) {
+      if (!robots) {
+        robots = document.createElement("meta");
+        robots.setAttribute("name", "robots");
+        document.head.appendChild(robots);
+      }
+      robots.setAttribute("content", "noindex, nofollow");
+    } else {
+      robots?.remove();
+    }
   }, [title, description, draft, pathname]);
   return null;
 }
@@ -860,10 +872,8 @@ function LegacyCompatibility({ children }: { children: React.ReactNode }) {
   }
   return children;
 }
-function App() {
+export function SiteRoutes() {
   return (
-    // Search is controlled by URL state, which must update synchronously with typing.
-    <BrowserRouter useTransitions={false}>
       <LegacyCompatibility>
       <Routes>
         <Route element={<Shell />}>
@@ -883,7 +893,10 @@ function App() {
         </Route>
       </Routes>
       </LegacyCompatibility>
-    </BrowserRouter>
   );
 }
-export default App;
+
+export default function App() {
+  // URL state must update synchronously when typing in search.
+  return <BrowserRouter useTransitions={false}><SiteRoutes /></BrowserRouter>;
+}

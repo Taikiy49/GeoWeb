@@ -303,8 +303,22 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|images/|brand/|videos/|licenses/|robots.txt).*)",
-      "destination": "/index.html"
+      "source": "/robots.txt",
+      "missing": [
+        {
+          "type": "host",
+          "value": "www\\.geolabs\\.net"
+        }
+      ],
+      "destination": "/robots-staging.txt"
+    },
+    {
+      "source": "/drafts/:path*",
+      "destination": "/app-shell"
+    },
+    {
+      "source": "/services/forensic-expert-witness",
+      "destination": "/app-shell"
     }
   ],
   "headers": [
@@ -319,15 +333,12 @@
     },
     {
       "source": "/:path*",
-      "headers": [
+      "missing": [
         {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
+          "type": "host",
+          "value": "www\\.geolabs\\.net"
         }
-      ]
-    },
-    {
-      "source": "/",
+      ],
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -338,5 +349,6 @@
   ],
   "framework": "vite",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "cleanUrls": true
 }

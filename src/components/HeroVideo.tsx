@@ -6,7 +6,7 @@ export function HeroVideo() {
   const video = useRef<HTMLVideoElement>(null);
   const hero = useRef<HTMLElement>(null);
   const [reducedMotion, setReducedMotion] = useState(
-    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);

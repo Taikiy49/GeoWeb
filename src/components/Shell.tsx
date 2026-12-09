@@ -25,7 +25,8 @@ export function Shell() {
   const menuButton = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
   const previousLocation = useRef({ pathname: location.pathname, search: location.search, hash: location.hash });
-  useLayoutEffect(() => {
+  const useScrollEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+  useScrollEffect(() => {
     const previous = previousLocation.current;
     previousLocation.current = { pathname: location.pathname, search: location.search, hash: location.hash };
     setOpen(false);

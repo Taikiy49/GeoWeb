@@ -13,7 +13,8 @@ export function FeaturedFilm() {
   const retry = useRef<HTMLButtonElement>(null);
   const transferFocus = useRef(false);
   const frame = frames[selected];
-  useLayoutEffect(() => {
+  const useFilmLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+  useFilmLayoutEffect(() => {
     const button = buttons.current[selected];
     const strip = button?.parentElement;
     if (!button || !strip) return;
