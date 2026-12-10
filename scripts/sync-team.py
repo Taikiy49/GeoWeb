@@ -22,6 +22,10 @@ if not rows or any(not row["name"] or not row["position"] for row in rows):
     raise ValueError("Missing team names or positions; team data was not changed.")
 if len({row["name"] for row in rows}) != len(rows):
     raise ValueError("Duplicate team names; team data was not changed.")
+exclusions = set(json.loads(Path(__file__).with_name("team-directory-exclusions.json").read_text()))
+rows = [row for row in rows if row["name"] not in exclusions]
+if not rows:
+    raise ValueError("No public team members remain; team data was not changed.")
 target = Path(__file__).resolve().parents[1] / "src/data/team.json"
 target.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n")
 print(f"Updated {len(rows)} team members from the published company spreadsheet.")

@@ -116,9 +116,11 @@ for (const tile of coverage.galleryTileCoverage) {
 
 const sourceRows = source['Team roster'].text.split('\n').filter(line => line.includes('\t') && !/^\s/.test(line));
 assert.equal(sourceRows.length, 32, 'Source roster format changed; review before updating the guard');
-assert.equal(team.length, sourceRows.length);
-for (const row of sourceRows) {
-  const fields = row.split('\t').map(normalize);
+const excludedMembers = new Set(read('scripts/team-directory-exclusions.json'));
+const publicRows = sourceRows.map(row => row.split('\t').map(normalize))
+  .filter(([name]) => !excludedMembers.has(name));
+assert.equal(team.length, publicRows.length);
+for (const fields of publicRows) {
   const person = team.find(item => item.name === fields[0]);
   assert.ok(person, `Missing team member: ${fields[0]}`);
   assert.deepEqual([person.name, person.position, person.degree, person.licensed], fields,
