@@ -467,7 +467,12 @@ export const leaders = [
     email: "payton.kiuchi@geolabs.net",
     experienceLabel: "Professional experience",
     experience: "Accounting and finance experience since 2008; with Geolabs since December 2023.",
-    education: ["University of Hawaii at Manoa"],
+    education: ["BBA in Accounting and Finance, Shidler College of Business, University of Hawaiʻi at Mānoa"],
+    registration: "Certified Public Accountant (CPA), State of Hawaiʻi, License No. 4788 (Active)",
+    memberships: [
+      "American Institute of Certified Public Accountants (AICPA)",
+      "Hawaii Society of Certified Public Accountants (HSCPA)",
+    ],
   },
 ];
 export const awards = [

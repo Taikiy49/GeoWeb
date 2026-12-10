@@ -41,6 +41,7 @@ export function LeadershipGallery() {
           <div><dt>{leader.experienceLabel || "Years of Experience"}</dt><dd>{leader.experience}</dd></div>
           <div><dt>Education</dt><dd>{leader.education.map(text => <p key={text}>{text}</p>)}</dd></div>
           {leader.registration && <div><dt>Professional Registration</dt><dd>{leader.registration.split("; ").map(text => <p key={text}>{text}</p>)}</dd></div>}
+          {leader.memberships && <div><dt>Professional Memberships</dt><dd>{leader.memberships.map(text => <p key={text}>{text}</p>)}</dd></div>}
           <div><dt>Email</dt><dd><a className="arrow-link" href={`mailto:${leader.email}`}>{leader.email}<ArrowUpRight size={18} aria-hidden="true" /></a></dd></div>
         </dl> : <p className="profile-construction">Profile under construction</p>}
         <nav className="profile-navigation" aria-label="Browse leadership profiles">
